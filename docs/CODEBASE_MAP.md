@@ -2,6 +2,12 @@
 
 This map gives reviewers a concrete view of the production system without copying private source. Names describe stable responsibility areas observed read-only in the private repository.
 
+<!-- production-sync:map:start -->
+## Latest snapshot
+
+A daily check refreshes this section, read-only, when the private repository's main branch changes. Until then the newest measurement is the December 2026 snapshot below.
+<!-- production-sync:map:end -->
+
 ## Verified snapshot, December 2026
 
 Snapshot date: 2026-12-11. Measured the same way, read-only, from the private repository's main branch.

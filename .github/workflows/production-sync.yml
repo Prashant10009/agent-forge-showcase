@@ -1,0 +1,125 @@
+name: Production sync
+
+# Once a day, check whether the private repository's main branch has moved since
+# the last sync. If it has, refresh the measured inventory (README, codebase map,
+# changelog) and open or update one pull request for review. If it has not, stop.
+# Nothing here runs in the private repository, and nothing is pushed to main:
+# a person reviews and merges the pull request.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   PRODUCTION_REPO        owner/name of the private repository
+#   PRODUCTION_READ_TOKEN  fine-grained token, that repository only, Contents: read-only
+#   SHOWCASE_SYNC_TOKEN    fine-grained token, this repository only, Contents and
+#                          Pull requests: read and write. A personal token, not
+#                          GITHUB_TOKEN, so the pull request runs the required checks.
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Measure and show the diff, but open no pull request"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Prashant10009/agent-forge-showcase'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: sync/production
+    steps:
+      - name: Check the secrets are set
+        id: ready
+        env:
+          REPO: ${{ secrets.PRODUCTION_REPO }}
+          READ_TOKEN: ${{ secrets.PRODUCTION_READ_TOKEN }}
+          SYNC_TOKEN: ${{ secrets.SHOWCASE_SYNC_TOKEN }}
+        run: |
+          if [ -z "$REPO" ] || [ -z "$READ_TOKEN" ] || [ -z "$SYNC_TOKEN" ]; then
+            echo "::notice::Production sync is not set up yet: add PRODUCTION_REPO, PRODUCTION_READ_TOKEN and SHOWCASE_SYNC_TOKEN."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v7
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Measure the private repository
+        id: measure
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          PRODUCTION_REPO: ${{ secrets.PRODUCTION_REPO }}
+          GH_TOKEN: ${{ secrets.PRODUCTION_READ_TOKEN }}
+        run: python3 scripts/sync_production.py
+
+      - name: Check the refreshed showcase
+        if: steps.measure.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run check
+          git diff
+
+      - name: Open or update the pull request
+        if: steps.measure.outputs.changed == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.SHOWCASE_SYNC_TOKEN }}
+          AS_OF: ${{ steps.measure.outputs.as_of }}
+          MERGED: ${{ steps.measure.outputs.merged }}
+          SINCE: ${{ steps.measure.outputs.previous_as_of }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898589+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add README.md docs/CODEBASE_MAP.md CHANGELOG.md .github/production-sync.json
+          git commit -q -m "Production sync: inventory as of $AS_OF"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Push only when the content differs from the open sync branch, so an unchanged
+          # pull request does not rerun its checks every day.
+          if git fetch -q "$remote" "$BRANCH" 2>/dev/null && git diff --quiet FETCH_HEAD HEAD; then
+            echo "The open sync branch already has this content."
+          else
+            git push -q --force "$remote" "HEAD:refs/heads/$BRANCH"
+          fi
+          owner="${GITHUB_REPOSITORY%%/*}"
+          open=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${owner}:${BRANCH}" --jq 'length')
+          body=$(printf '%s\n' \
+            "The private repository's main branch merged ${MERGED} change(s) between ${SINCE} and ${AS_OF}." \
+            "" \
+            "This pull request refreshes only what the daily check measures: the README inventory, the latest snapshot in the codebase map, and one changelog entry. It copies no titles or text from the private repository." \
+            "" \
+            "Feature write-ups for those changes (the README's \"Added between\" list and the capability map) are written and checked by hand, separately." \
+            "" \
+            "Opened by the Production sync workflow. Merge it once the checks pass.")
+          if [ "$open" = "0" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f head="$BRANCH" -f base=main \
+              -f title="Production sync: inventory as of $AS_OF" -f body="$body" --jq '.html_url'
+          else
+            number=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${owner}:${BRANCH}" --jq '.[0].number')
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${number}" \
+              -f title="Production sync: inventory as of $AS_OF" -f body="$body" --jq '.html_url'
+          fi
