@@ -87,6 +87,17 @@ Several Agent Forge subsystems are important to the public architecture:
 - **Configured specialist workers** — reusable worker definitions instantiated and dispatched for specialist work.
 - **Execution runtimes** — replaceable model/backend resources used to perform computation.
 
+### Added between November and December 2026
+
+- **An agent computer.** An agent can work on its own sandbox machine with a shell and a real Chromium, and the model decides when to use it. Every deploy proves one machine end to end. The browser panel beside the chat is a live browser that the owner and the agent share: the agent waits while the owner types, and text typed into a password field is removed from what the agent reads back. The final reviewer sees what the agent did on its computer.
+- **An eval set for every production prompt.** Each eval unit reads its prompt straight from the source, so an edited or deleted prompt is caught at once. There are 850 typical, edge and adversarial cases (injection, empty or oversized input, other languages, off-task asks), each with deterministic checks. Every case has passed live on a pinned low-cost model after the last change that touched it, and 13 end-to-end tasks score whole turns on the tools they use, recovery after a failure, approvals and spend (13/13). The live runs found real prompt bugs, which were fixed in production.
+- **A policy checker for commercial P&C.** An add-on compares a quote, a binder and the issued policy field by field. Every value must cite the page it came from, and a value whose quoted evidence is not on that page is marked unverified and sent to a person, never called a match. On 1,000 synthetic packs, the checking logic caught all 2,842 planted differences and called none of the 17,943 clean fields a mismatch, also with 10% of citations corrupted (those fields go to a person as unverified). The live number with a model doing the extraction is not measured yet.
+- **Clarifying questions.** The chat owner can end a turn on a question card (options with the recommended one first, Other, Skip), and the next turn builds on the answers.
+- **Tools that stay installed.** Every package install is recorded in a ledger. A package reused across turns gets a permanent home, decided by Karma and the Trimurti watchdog without a model call.
+- **A Media Studio editor.** A multi-clip timeline with video, music and voice lanes, trims, fades and crossfades, rendered on the server. Models can write an edit, and it opens in the same timeline.
+- **Turns that finish at a sane cost.** One fetched page per URL per turn is shared by every agent, an optional per-chat price ceiling covers worker and reviewer seats, and calls on unpriced models are still tracked.
+- **Demo accounts.** A demo account gets every surface with its own data and none of the owner's.
+
 ### Added between September and November 2026
 
 - **Plans that survive.** The council's plan becomes an active plan stored with the chat, so follow-up messages continue the same work and nothing is planned twice.
@@ -118,7 +129,7 @@ This repository is not a screenshots-only portfolio. It contains an independentl
 
 ## Start here
 
-1. Visit [myagentforge.ai](https://myagentforge.ai/) for the product thesis and existing product surface.
+1. Visit [myagentforge.ai](https://myagentforge.ai/) for the product thesis and existing product surface. Agent Forge is in an invite-only beta; you can [request access](https://myagentforge.ai/beta.html) there.
 2. Walk the [existing product tour](https://myagentforge.ai/tour_factual.html#demo) for the real shell with labeled sample data.
 3. Read [Executable proof](docs/EXECUTABLE_PROOF.md) for the runnable control / configured-worker / runtime boundary.
 4. Read [Production capabilities](docs/PRODUCTION_CAPABILITIES.md) and [Architecture](docs/ARCHITECTURE.md) for the broader verified system map.
@@ -156,16 +167,17 @@ The website and existing product tour are the canonical product surfaces. This r
 
 ## Private codebase, public evidence
 
-Read-only inventory captured on 2026-08-15:
+Read-only inventory captured on 2026-12-11 (the August and November snapshots are kept in the [codebase map](docs/CODEBASE_MAP.md)):
 
 | Measure | Count |
 |---|---:|
-| Tracked files | 525 |
-| Source files | 395 |
-| Python modules | 343 |
-| JavaScript / TypeScript modules | 41 |
-| HTML / CSS surfaces | 12 |
-| Test files | 136 |
+| Tracked files | 4,274 |
+| Python modules in the main application package | 605 |
+| Python lines in the main application package | 303,573 |
+| JavaScript / TypeScript files | 271 |
+| HTML / CSS files | 20 |
+| Test files (Python + browser specs) | 1,943 |
+| Python test functions | 13,591 |
 
 Responsibility groups include:
 
@@ -176,7 +188,7 @@ Responsibility groups include:
 - **Runtimes:** model clients, provider integrations, optional user runtimes, vision, and fine-tuning support.
 - **Trust:** safety boundaries, permissions, approvals, sentinel validation, traces, and observability.
 
-The detailed public map is in [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md). This dated snapshot includes 90,937 lines of Python in the main application package and 23,411 lines across 119 Python test files. Those counts communicate scale; the map describes responsibilities rather than proprietary implementations.
+The detailed public map is in [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md). The counts communicate scale; the map describes responsibilities rather than proprietary implementations.
 
 ## Why the production engine remains private
 
