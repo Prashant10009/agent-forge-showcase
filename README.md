@@ -167,7 +167,8 @@ The website and existing product tour are the canonical product surfaces. This r
 
 ## Private codebase, public evidence
 
-Read-only inventory captured on 2026-12-11 (the August and November snapshots are kept in the [codebase map](docs/CODEBASE_MAP.md)):
+<!-- production-sync:readme:start -->
+Read-only inventory of the private repository's main branch as of 2026-12-11, refreshed by a daily check (the earlier snapshots are kept in the [codebase map](docs/CODEBASE_MAP.md)):
 
 | Measure | Count |
 |---|---:|
@@ -178,6 +179,7 @@ Read-only inventory captured on 2026-12-11 (the August and November snapshots ar
 | HTML / CSS files | 20 |
 | Test files (Python + browser specs) | 1,943 |
 | Python test functions | 13,591 |
+<!-- production-sync:readme:end -->
 
 Responsibility groups include:
 

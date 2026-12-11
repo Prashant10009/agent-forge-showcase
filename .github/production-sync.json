@@ -1,0 +1,18 @@
+{
+  "production_main": "f40dda0c1d74c607b46cebe7e5ccca03e64010a5",
+  "merged_through": "2026-12-11T04:53:26Z",
+  "as_of": "2026-12-11",
+  "inventory": {
+    "tracked_files": 4274,
+    "python_modules": 605,
+    "python_lines": 303573,
+    "js_files": 76,
+    "ts_files": 195,
+    "html_files": 15,
+    "css_files": 5,
+    "test_files": 1943,
+    "python_test_files": 1787,
+    "python_test_lines": 324945,
+    "python_test_functions": 13591
+  }
+}

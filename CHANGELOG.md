@@ -10,6 +10,7 @@ All notable changes to the public showcase are documented here.
 - A December 2026 codebase snapshot beside the November and August ones, also shown in the README.
 - Four rows in the production capability map: agent computer, prompt and turn evaluation, evidence-cited document checks, and clarifying questions.
 - A pointer to the invite-only beta on the website.
+- A daily Production sync workflow (`.github/workflows/production-sync.yml`, `scripts/sync_production.py`): when the private repository's main branch moves, it measures the inventory read-only and opens one pull request that refreshes the README inventory, the codebase map's latest snapshot and a changelog line. It copies no titles or text from the private repository.
 
 ### Changed
 
