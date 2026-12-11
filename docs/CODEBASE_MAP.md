@@ -2,6 +2,26 @@
 
 This map gives reviewers a concrete view of the production system without copying private source. Names describe stable responsibility areas observed read-only in the private repository.
 
+## Verified snapshot, December 2026
+
+Snapshot date: 2026-12-11. Measured the same way, read-only, from the private repository's main branch.
+
+| Measure | Count | November 2026 |
+|---|---:|---:|
+| Tracked files | 4,274 | 3,743 |
+| Python modules in the main application package | 605 | 529 |
+| Python lines in the main application package | 303,573 | 267,651 |
+| JavaScript files | 76 | 66 |
+| TypeScript files | 195 | 164 |
+| HTML files | 15 | 14 |
+| CSS files | 5 | 5 |
+| Test files (Python + browser specs) | 1,943 | 1,676 |
+| Python test files | 1,787 | 1,546 |
+| Python test lines | 324,945 | 270,771 |
+| Python test functions | 13,591 | 11,310 |
+
+The November and August snapshots below are kept unchanged as earlier records.
+
 ## Verified snapshot, November 2026
 
 Snapshot date: 2026-11-01. Measured read-only from the private repository's main branch with `git ls-files`, `wc -l` and a Python AST count of test functions.
@@ -19,8 +39,6 @@ Snapshot date: 2026-11-01. Measured read-only from the private repository's main
 | Python test files | 1,546 | 119 |
 | Python test lines | 270,771 | 23,411 |
 | Python test functions | 11,310 | 867 |
-
-The August snapshot below is kept unchanged as the earlier record.
 
 ## Verified snapshot, August 2026
 

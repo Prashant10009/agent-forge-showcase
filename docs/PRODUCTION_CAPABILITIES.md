@@ -52,6 +52,10 @@ The separation matters: control systems, worker responsibility, runtime executio
 | Structured outputs and artifacts | Results can be validated as structured state or immutable artifacts rather than accepted only as free-form text. |
 | Prompt lifecycle | Prompt behavior can be treated as versioned application state; production prompt content remains private. |
 | Response reuse | Reusable results can be cached behind bounded validity rules rather than forcing every repeat request through fresh inference. |
+| Agent computer | An agent can act on its own sandbox machine with a shell and a browser, and the owner can watch and share that browser beside the chat. |
+| Prompt and turn evaluation | Every production prompt is covered by an eval set read from the source, and whole turns are scored on their tool path, approvals and spend. |
+| Evidence-cited document checks | Values extracted from documents must cite their page; uncited or unmatched evidence is marked unverified and goes to a person. |
+| Clarifying questions | A turn can stop on a question card instead of guessing, and the next turn builds on the answers. |
 
 ## How the responsibilities fit together
 

@@ -2,7 +2,20 @@
 
 All notable changes to the public showcase are documented here.
 
-## [Unreleased] - 2026-11-01
+## [Unreleased] - 2026-12-11
+
+### Added
+
+- "Added between November and December 2026" in the production section: the agent computer and shared browser, the prompt and end-to-end eval set, the policy checker add-on with its offline benchmark, clarifying questions, the install ledger, the Media Studio editor, cost controls, and demo accounts.
+- A December 2026 codebase snapshot beside the November and August ones, also shown in the README.
+- Four rows in the production capability map: agent computer, prompt and turn evaluation, evidence-cited document checks, and clarifying questions.
+- A pointer to the invite-only beta on the website.
+
+### Changed
+
+- CI actions: `github/codeql-action` 3 to 4, `actions/setup-node` 4 to 7, `actions/setup-python` 5 to 7 (the open Dependabot updates, folded into this change).
+
+## [2026-11-01]
 
 ### Added
 
