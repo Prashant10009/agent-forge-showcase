@@ -110,6 +110,14 @@ Several Agent Forge subsystems are important to the public architecture:
 - **Documents read the way underwriting reads them.** Text-layer documents are read directly. Scanned documents are OCR'd as a tracked job with a progress bar under the attachment. Images are OCR'd only on request.
 - **Surfaces.** Insurance underwriting, the Data Grid (chat with a database, with charts), Media Studio (images and video), and read-only replay links for published turns.
 
+### Added in December 2026
+
+- **Measured, with the method shown.** Agent Forge's own trivial-message head reached 0.923 precision against its hosted teacher's 0.650 on the same 108 hand-labelled turns, and took over that decision. Every one of 850 prompt eval cases has passed live after the last change that touched it. See [measured results](docs/MEASURED_RESULTS.md).
+- **Up to 15 agents at once**, drawn from 19 specialist roles, with every sentinel check ending as PASS, WARN or BLOCK.
+- **Ratings that change routing.** Good, mid or bad ratings on replies feed Karma as a bounded, sample-gated adjustment.
+- **Connected apps over OAuth.** GitHub, Google Drive, Slack, Notion and Linear through a connections gateway on Cloudflare.
+- **An encoder served without PyTorch.** The fine-tuned encoder runs on CPU with ONNX Runtime, behind a parity gate.
+
 The exact production prompts, routing policy, feature construction, weights, thresholds, learned parameters, worker definitions, provider inventory, credentials, and operational configuration remain private. The public capability map explains the system at the level appropriate for external review: [Production capabilities](docs/PRODUCTION_CAPABILITIES.md).
 
 For runnable evidence of the architectural boundary, see [Executable proof](docs/EXECUTABLE_PROOF.md). It demonstrates, with synthetic provider-neutral code, that control subsystems remain distinct from configured specialist workers and that a worker responsibility can remain stable while runtime selection changes. For a compact static trace, inspect [`examples/specialist_routing_trace.json`](examples/specialist_routing_trace.json).
