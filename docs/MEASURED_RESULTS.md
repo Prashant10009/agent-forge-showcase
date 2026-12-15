@@ -50,7 +50,7 @@ These are configured and tested in the private codebase. The list names what exi
 - **19 specialist roles.** Planner, chief engineer, architect, research, report, slides and document agents on the reasoning side; code writer, code editor, debugger, tester, runner and other engineers on the coding side.
 - **Sentinel verdicts.** Every sentinel check ends as PASS, WARN or BLOCK. A tool that reported its own failure (SKIPPED) or a step no sentinel judged (NOT_JUDGED) is counted apart, so a verdict summary never hides an unjudged step.
 - **Ratings that change routing.** Ratings of good, mid or bad on a reply feed Karma as a bounded score adjustment. They are kept per tenant and count only once there are enough samples, so a few bad ratings cannot sink a model.
-- **An encoder served without PyTorch.** The fine-tuned GTE-ModernBERT encoder is exported to ONNX behind a parity gate and runs on CPU with ONNX Runtime.
+- **An encoder trained in-house and served without PyTorch.** The GTE-ModernBERT encoder is fine-tuned on the author's own GPU, exported to ONNX behind a parity gate, and runs on CPU with ONNX Runtime.
 - **Vector memory.** Council deliberations are stored and recalled with MongoDB Atlas Vector Search.
 - **Connected apps over OAuth.** A connections gateway on Cloudflare lets a chat use GitHub, Google Drive, Slack, Notion and Linear with the owner's own sign-in, with per-app scopes and rate limits.
 - **Browser tests.** 156 Playwright test files drive the real product UI.

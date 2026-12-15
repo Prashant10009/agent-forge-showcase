@@ -116,7 +116,7 @@ Several Agent Forge subsystems are important to the public architecture:
 - **Up to 15 agents at once**, drawn from 19 specialist roles, with every sentinel check ending as PASS, WARN or BLOCK.
 - **Ratings that change routing.** Good, mid or bad ratings on replies feed Karma as a bounded, sample-gated adjustment.
 - **Connected apps over OAuth.** GitHub, Google Drive, Slack, Notion and Linear through a connections gateway on Cloudflare.
-- **An encoder served without PyTorch.** The fine-tuned encoder runs on CPU with ONNX Runtime, behind a parity gate.
+- **An encoder trained in-house and served without PyTorch.** The encoder is fine-tuned on the author's own GPU, then runs on CPU with ONNX Runtime, behind a parity gate.
 
 The exact production prompts, routing policy, feature construction, weights, thresholds, learned parameters, worker definitions, provider inventory, credentials, and operational configuration remain private. The public capability map explains the system at the level appropriate for external review: [Production capabilities](docs/PRODUCTION_CAPABILITIES.md).
 
